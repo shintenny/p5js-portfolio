@@ -1,0 +1,113 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: min-content;
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #f8fafc;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  background: linear-gradient(to right, #38bdf8, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+}
+
+header p {
+  color: #94a3b8;
+  font-size: 1rem;
+}
+
+
+#projects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  max-width: 900px;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+
+#projects .cell {
+  position: relative;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+#projects .cell:hover {
+  transform: translateY(-6px);
+  border-color: #6366f1;
+  box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.2);
+}
+
+
+.badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.badge.static {
+  background-color: #0284c7;
+  color: #e0f2fe;
+}
+
+.badge.dynamic {
+  background-color: #4f46e5;
+  color: #e0e7ff;
+}
+
+
+.iframe-wrapper {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  position: relative;
+  overflow: hidden;
+}
+
+#projects .cell iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;  /* 원본 크기 확보 */
+  height: 200%; /* 원본 크기 확보 */
+  border: none;
+  transform-origin: top left;
+  transform: scale(0.5); /* 0.5배로 축소하여 셀 내부에 가둠 */
+  pointer-events: auto; /* 필요 시 동적 작품 인터랙션 보장 */
+}
+
+
+@media (max-width: 640px) {
+  header h1 { font-size: 1.8rem; }
+  #projects { gap: 16px; }
+}
